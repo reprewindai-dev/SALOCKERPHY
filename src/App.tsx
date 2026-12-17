@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { Sidebar, TabId } from './components/Sidebar';
 import { ContinuumCockpitView } from './components/views/ContinuumCockpitView';
+import { AnomalyScannerView } from './components/views/AnomalyScannerView';
 import { BackgroundScannersView } from './components/views/BackgroundScannersView';
 import { VerticalsView } from './components/views/VerticalsView';
 import { GPCView } from './components/views/GPCView';
@@ -11,6 +12,7 @@ import { TerminalView } from './components/views/TerminalView';
 import { WalletView } from './components/views/WalletView';
 import { AgentsView } from './components/views/AgentsView';
 import { LegalView } from './components/views/LegalView';
+import { SystemPulseTicker } from './components/SystemPulseTicker';
 
 import {
   INITIAL_AUTHORITY_KEYS,
@@ -339,6 +341,13 @@ export function App() {
             />
           )}
 
+          {currentTab === 'anomaly' && (
+            <AnomalyScannerView
+              onSimulateBadActor={handleSimulateThreat}
+              activeEpoch={activeEpoch}
+            />
+          )}
+
           {currentTab === 'scanners' && (
             <BackgroundScannersView
               scanners={scanners}
@@ -418,6 +427,13 @@ export function App() {
           </div>
         )}
       </div>
+
+      {/* ── REAL-TIME SYSTEM PULSE TICKER COMPONENT (STREAMING SCAN LOGS & STATUS) ── */}
+      <SystemPulseTicker
+        scanners={scanners}
+        onOpenAnomalyScanner={() => setCurrentTab('anomaly')}
+        openThreatsCount={openThreatsCount}
+      />
     </div>
   );
 }

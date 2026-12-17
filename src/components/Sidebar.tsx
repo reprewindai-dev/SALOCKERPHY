@@ -17,6 +17,7 @@ import {
 
 export type TabId =
   | 'continuum'
+  | 'anomaly'
   | 'scanners'
   | 'verticals'
   | 'gpc'
@@ -49,6 +50,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
           icon: Zap,
           badge: 'Live Stream',
           badgeColor: 'text-emerald-400 bg-emerald-950/60 border-emerald-500/40',
+        },
+        {
+          id: 'anomaly' as TabId,
+          label: 'Zero-Trust Terminator',
+          subtitle: 'Anomaly Defense & Extract',
+          icon: Shield,
+          badge: 'Pre-Ingress',
+          badgeColor: 'text-red-400 bg-red-950/60 border-red-500/40',
         },
         {
           id: 'scanners' as TabId,
